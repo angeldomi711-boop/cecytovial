@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CECYTOVial | CECYTEM Villa Victoria</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              450: '#fbbf24'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    h1, h2, h3, nav {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .school-bg {
+      background-image: radial-gradient(#f59e0b 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .dark .school-bg {
+      background-image: radial-gradient(#475569 1px, transparent 1px);
+    }
+
+    .card-hover {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, .10);
+    }
+
+    .traffic-sign {
+      width: 110px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .traffic-sign svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .dark input,
+    .dark textarea,
+    .dark select {
+      color: #f8fafc;
+    }
+
+    .dark input::placeholder,
+    .dark textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .chat-message {
+      max-width: 90%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .chat-user {
+      background: #fbbf24;
+      color: #1e293b;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bot {
+      background: #e2e8f0;
+      color: #1e293b;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .dark .chat-bot {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .word-cell {
+      aspect-ratio: 1 / 1;
+      min-width: 0;
+      padding: 0;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #1e293b;
+      font-weight: 900;
+      font-size: clamp(12px, 2.5vw, 18px);
+      border: 2px solid #fcd34d;
+      cursor: pointer;
+      user-select: none;
+      transition: all .15s ease;
+    }
+
+    .word-cell:hover {
+      background: #fbbf24;
+      border-color: #d97706;
+    }
+
+    .word-cell.selected {
+      background: #f59e0b !important;
+      color: white !important;
+      border-color: #b45309 !important;
+      transform: scale(1.05);
+    }
+
+    .word-cell.found {
+      background: #16a34a !important;
+      color: white !important;
+      border-color: #15803d !important;
+    }
+
+    .dark .word-cell {
+      background: #334155;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .dark .word-cell:hover {
+      background: #475569;
+    }
+
+    .word-found {
+      color: #16a34a;
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .quiz-option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      background: #fffbeb;
+    }
+
+    .dark .quiz-option {
+      border-color: #475569;
+    }
+
+    .dark .quiz-option:hover {
+      background: #334155;
+    }
+
+    .quiz-option input {
+      margin-top: 5px;
+      accent-color: #d97706;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card-hover {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-amber-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+
+  <!-- PANTALLA INICIAL DE INGRESO (USUARIO / ADMINISTRADOR) -->
+  <div id="pantallaIngreso" class="fixed inset-0 z-50 school-bg bg-amber-50/95 dark:bg-slate-950/95 backdrop-blur flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-3xl w-full bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-10 shadow-2xl border-4 border-amber-400">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider mb-3">
+          CECYTEM Villa Victoria
+        </span>
+        <h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white">
+          Bienvenido a CECYTO<span class="text-amber-500">Vial</span>
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm md:text-base">
+          Elige cómo deseas ingresar a la plataforma de educación vial.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- INGRESO USUARIO -->
+        <div class="p-6 rounded-2xl bg-amber-50 dark:bg-slate-800 border-2 border-amber-300 dark:border-amber-700 flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-2">👤</div>
+            <h3 class="text-xl font-black">Ingresar como Usuario</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+              Accede directo a señales, reglamento, multas, galería, quiz, sopa de letras y chatbot.
+            </p>
+            <label for="nombreUsuarioInput" class="block text-xs font-bold mt-4 mb-1">Tu nombre (opcional):</label>
+            <input type="text" id="nombreUsuarioInput" placeholder="Ej. Estudiante o Visitante"
+              class="w-full bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-600 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+
+          <button type="button" onclick="ingresarComoUsuario()"
+            class="mt-6 w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-3.5 rounded-2xl shadow">
+            Entrar como Usuario →
+          </button>
+        </div>
+
+        <!-- INGRESO ADMINISTRADOR -->
+        <form onsubmit="ingresarComoAdmin(event)" class="p-6 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex flex-col justify-between">
+          <div>
+            <div class="text-3xl mb-2">🛠️</div>
+            <h3 class="text-xl font-black">Ingresar como Administrador</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+              Inicia sesión con tu clave para activar el panel de administración y publicar avisos.
+            </p>
+            <label for="claveAdminIngreso" class="block text-xs font-bold mt-4 mb-1">Clave de administrador:</label>
+            <input type="password" id="claveAdminIngreso" placeholder="Escribe tu clave (ej. admin123)" required
+              class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <p id="errorAdminIngreso" class="text-xs font-bold text-red-600 dark:text-red-400 mt-2 hidden"></p>
+          </div>
+
+          <button type="submit"
+            class="mt-6 w-full bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-black py-3.5 rounded-2xl shadow">
+            Entrar como Administrador
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b-4 border-amber-400 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400 flex items-center justify-center text-2xl">
+          🚦
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-black text-slate-800 dark:text-white">
+            CECYTO<span class="text-amber-500">Vial</span>
+          </h1>
+          <p id="subtituloUsuario" class="text-xs text-slate-500 dark:text-slate-400">
+            CECYTEM Villa Victoria · Modo Usuario
+          </p>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-3 md:gap-4 text-sm font-bold">
+        <a href="#inicio" class="hover:text-amber-500">Inicio</a>
+        <a href="#senales" class="hover:text-amber-500">Señales</a>
+        <a href="#reglamento" class="hover:text-amber-500">Reglamento</a>
+        <a href="#multas" class="hover:text-amber-500">Multas</a>
+        <a href="#galeria" class="hover:text-amber-500">Galería</a>
+        <a href="#equipo" class="hover:text-amber-500">Equipo</a>
+        <a href="#cuestionario" class="hover:text-amber-500">Quiz</a>
+        <a href="#sopa-letras" class="hover:text-amber-500">Sopa de letras</a>
+        <a href="#chatbot" class="hover:text-amber-500">Chatbot</a>
+
+        <button type="button"
+          onclick="abrirPantallaIngreso()"
+          class="rounded-xl bg-amber-100 dark:bg-slate-800 border border-amber-400 px-3 py-1.5 text-xs font-black hover:bg-amber-200 dark:hover:bg-slate-700">
+          Cambiar rol
+        </button>
+
+        <button id="darkModeBtn"
+          type="button"
+          onclick="alternarModoOscuro()"
+          class="rounded-xl bg-slate-100 dark:bg-slate-700 px-3 py-2 hover:bg-amber-200 dark:hover:bg-slate-600"
+          aria-label="Cambiar modo de color">
+          🌙
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section id="inicio" class="school-bg px-5 py-14 md:py-20">
+      <!-- PANEL DE ADMINISTRADOR (SOLO VISIBLE AL ENTRAR COMO ADMIN) -->
+      <div id="panelAdmin" class="hidden max-w-7xl mx-auto mb-8 p-5 rounded-3xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-400 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-black text-emerald-900 dark:text-emerald-300">🛠️ Panel de Administrador activo</h3>
+          <button type="button" onclick="ingresarComoUsuario()"
+            class="text-xs font-black px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-400">
+            Cambiar a modo Usuario
+          </button>
+        </div>
+        <label for="avisoAdminInput" class="block text-xs font-bold mb-1">Aviso rápido en Inicio:</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="avisoAdminInput" placeholder="Escribe un aviso vial para la comunidad..."
+            class="flex-1 bg-white dark:bg-slate-800 border border-emerald-300 rounded-xl px-3 py-2 text-sm">
+          <button type="button" onclick="guardarAvisoAdmin()"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-4 py-2 rounded-xl text-sm">
+            Publicar aviso
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+
+        <div>
+          <span class="inline-block bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 px-4 py-2 rounded-full font-bold text-sm mb-5">
+            🚸 Educación vial para todos
+          </span>
+
+          <h2 class="text-4xl md:text-6xl font-black leading-tight text-slate-900 dark:text-white">
+            CECYTO
+            <span class="text-amber-500">VIAL.</span>
+          </h2>
+
+          <p class="text-lg text-slate-600 dark:text-slate-300 mt-6 leading-relaxed">
+            En CECYTOVIAL promovemos una cultura de seguridad vial para estudiantes,
+            conductores y peatones de Villa Victoria.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="#senales"
+              class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-6 py-3 rounded-2xl shadow">
+              Conoce más
+            </a>
+
+            <a href="#cuestionario"
+              class="bg-white dark:bg-slate-800 border-2 border-amber-400 px-6 py-3 rounded-2xl font-black hover:bg-amber-100 dark:hover:bg-slate-700">
+              Ponerme a prueba
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-slate-700">
+            <img src="mascot-tablet.jpeg" alt="Mascota jaguar de CECYTEM revisando información digital"
+              class="w-full h-56 object-cover object-top"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="h-56 bg-amber-200 dark:bg-slate-700 items-center justify-center text-6xl hidden">🏫</div>
+          </div>
+
+          <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-slate-700 mt-10">
+            <img src="mascot-saludo.jpeg" alt="Mascota jaguar de CECYTEM saludando con alegría"
+              class="w-full h-56 object-cover object-top"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="h-56 bg-blue-200 dark:bg-slate-700 items-center justify-center text-6xl hidden">🚘</div>
+          </div>
+
+          <div class="col-span-2 rounded-2xl bg-white dark:bg-slate-800 p-5 shadow-lg flex items-center gap-4">
+            <div class="text-4xl">🛣️</div>
+            <div>
+              <h3 class="font-black text-lg">La seguridad vial es responsabilidad de todos</h3>
+              <p class="text-slate-500 dark:text-slate-300 text-sm">
+                Respeta las señales, cuida a los peatones y evita accidentes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROPÓSITO -->
+    <section id="proposito" class="py-16 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Nuestro propósito</p>
+          <h2 class="section-title mt-2">¿Por qué es importante la educación vial?</h2>
+          <p class="max-w-3xl mx-auto mt-4 text-slate-600 dark:text-slate-300">
+            Conocer las normas de tránsito ayuda a prevenir accidentes y a convivir
+            de manera respetuosa en calles, avenidas y carreteras.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-7 shadow border border-amber-100 dark:border-slate-700">
+            <div class="text-4xl mb-4">🛡️</div>
+            <h3 class="text-xl font-black mb-2">Prevenir accidentes</h3>
+            <p class="text-slate-600 dark:text-slate-300">
+              Respetar las señales y los límites de velocidad reduce los riesgos en la vía pública.
+            </p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-7 shadow border border-amber-100 dark:border-slate-700">
+            <div class="text-4xl mb-4">🤝</div>
+            <h3 class="text-xl font-black mb-2">Fomentar el respeto</h3>
+            <p class="text-slate-600 dark:text-slate-300">
+              Conductores y peatones deben respetar sus derechos y responsabilidades.
+            </p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl p-7 shadow border border-amber-100 dark:border-slate-700">
+            <div class="text-4xl mb-4">🎓</div>
+            <h3 class="text-xl font-black mb-2">Crear conciencia</h3>
+            <p class="text-slate-600 dark:text-slate-300">
+              Aprender desde la escuela permite tomar decisiones más seguras en el futuro.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÑALES DE TRÁNSITO -->
+    <section id="senales" class="py-16 px-5 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Aprende a identificarlas</p>
+          <h2 class="section-title mt-2">Señales de tránsito</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300">
+            Cada señal tiene un significado que ayuda a organizar la circulación y proteger a las personas.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+
+          <article class="card-hover bg-red-50 dark:bg-slate-800 border-2 border-red-200 dark:border-red-900 rounded-3xl p-7 text-center shadow">
+            <div class="traffic-sign">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Señal roja de alto">
+                <polygon points="39,7 81,7 113,39 113,81 81,113 39,113 7,81 7,39"
+                  fill="#dc2626" stroke="#ffffff" stroke-width="5"/>
+                <polygon points="39,13 81,13 107,39 107,81 81,107 39,107 13,81 13,39"
+                  fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                <text x="60" y="66" font-size="23" font-weight="900" text-anchor="middle" fill="white">ALTO</text>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-black text-red-700 dark:text-red-400">Señales restrictivas</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">
+              Generalmente indican prohibiciones, restricciones u obligaciones.
+              Muchas utilizan el color rojo para llamar la atención.
+            </p>
+            <div class="mt-5 bg-white dark:bg-slate-700 rounded-2xl p-4 text-left">
+              <p class="font-black mb-2">Ejemplos:</p>
+              <ul class="space-y-2 text-sm">
+                <li>🛑 Alto: detente completamente.</li>
+                <li>🚫 No estacionarse: evita dejar el vehículo ahí.</li>
+                <li>⛔ Prohibido el paso: no ingreses.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card-hover bg-yellow-50 dark:bg-slate-800 border-2 border-yellow-200 dark:border-yellow-900 rounded-3xl p-7 text-center shadow">
+            <div class="traffic-sign">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Señal amarilla preventiva">
+                <polygon points="60,5 115,60 60,115 5,60"
+                  fill="#facc15" stroke="#92400e" stroke-width="4"/>
+                <path d="M42 88 L42 58 Q42 38 60 38 Q78 38 78 58 L78 88"
+                  fill="none" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/>
+                <path d="M34 60 L42 68 L50 60 M70 60 L78 68 L86 60"
+                  fill="none" stroke="#1f2937" stroke-width="4"/>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-black text-yellow-700 dark:text-yellow-400">Señales preventivas</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">
+              Advierten sobre peligros, condiciones especiales o cambios en el camino.
+            </p>
+            <div class="mt-5 bg-white dark:bg-slate-700 rounded-2xl p-4 text-left">
+              <p class="font-black mb-2">Ejemplos:</p>
+              <ul class="space-y-2 text-sm">
+                <li>⚠️ Curva peligrosa.</li>
+                <li>🚸 Zona escolar.</li>
+                <li>🚧 Obras en el camino.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card-hover bg-blue-50 dark:bg-slate-800 border-2 border-blue-200 dark:border-blue-900 rounded-3xl p-7 text-center shadow">
+            <div class="traffic-sign">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Señal azul de estacionamiento">
+                <rect x="9" y="9" width="102" height="102" rx="10"
+                  fill="#2563eb" stroke="#ffffff" stroke-width="5"/>
+                <rect x="9" y="9" width="102" height="102" rx="10"
+                  fill="none" stroke="#1e40af" stroke-width="2"/>
+                <text x="60" y="82" font-size="76" font-weight="900"
+                  text-anchor="middle" fill="white">P</text>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-black text-blue-700 dark:text-blue-400">Señales informativas</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">
+              Proporcionan información sobre servicios, lugares y orientación.
+            </p>
+            <div class="mt-5 bg-white dark:bg-slate-700 rounded-2xl p-4 text-left">
+              <p class="font-black mb-2">Ejemplos:</p>
+              <ul class="space-y-2 text-sm">
+                <li>🅿️ Estacionamiento.</li>
+                <li>🏥 Servicios médicos.</li>
+                <li>⛽ Gasolinera cercana.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="mt-8 bg-amber-100 dark:bg-slate-800 rounded-2xl p-5 border-l-8 border-amber-400">
+          <p class="font-bold">
+            Recuerda: los colores y diseños pueden variar según el tipo de señal y la normativa aplicable.
+            Siempre presta atención a las señales instaladas en la vía pública.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGLAMENTO VIAL -->
+    <section id="reglamento" class="py-16 px-5">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Normas para convivir</p>
+          <h2 class="section-title mt-2">Reglamento vial</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+            Las reglas de tránsito establecen obligaciones para conductores, pasajeros y peatones.
+            Conocerlas ayuda a prevenir accidentes.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-7">
+          <article class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-amber-100 dark:border-slate-700 p-7">
+            <div class="flex gap-4 items-center mb-5">
+              <div class="text-4xl">🚘</div>
+              <h3 class="text-2xl font-black">Obligaciones de los conductores</h3>
+            </div>
+            <ul class="space-y-3 text-slate-600 dark:text-slate-300">
+              <li>✅ Respetar los semáforos y las señales.</li>
+              <li>✅ Usar el cinturón de seguridad.</li>
+              <li>✅ Respetar los límites de velocidad.</li>
+              <li>✅ Evitar el uso del celular mientras conducen.</li>
+              <li>✅ No conducir bajo los efectos del alcohol o drogas.</li>
+              <li>✅ Dar preferencia a peatones cuando corresponda.</li>
+              <li>✅ Llevar licencia y documentos requeridos.</li>
+              <li>✅ Mantener el vehículo en condiciones seguras.</li>
+            </ul>
+          </article>
+
+          <article class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-amber-100 dark:border-slate-700 p-7">
+            <div class="flex gap-4 items-center mb-5">
+              <div class="text-4xl">🚶</div>
+              <h3 class="text-2xl font-black">Obligaciones de los peatones</h3>
+            </div>
+            <ul class="space-y-3 text-slate-600 dark:text-slate-300">
+              <li>✅ Cruzar por lugares señalizados cuando existan.</li>
+              <li>✅ Observar ambos lados antes de cruzar.</li>
+              <li>✅ Respetar semáforos peatonales.</li>
+              <li>✅ Evitar caminar distraído con el celular.</li>
+              <li>✅ Utilizar banquetas y pasos peatonales.</li>
+              <li>✅ Mantenerse visible al caminar de noche.</li>
+              <li>✅ No cruzar de forma repentina entre vehículos.</li>
+              <li>✅ Seguir las indicaciones de las autoridades viales.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-8 rounded-3xl bg-slate-900 text-white p-7 md:p-9">
+          <div class="grid md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div>
+              <p class="text-amber-400 font-black uppercase tracking-widest text-sm">Consulta la fuente oficial</p>
+              <h3 class="text-2xl md:text-3xl font-black mt-2">Reglamento de Tránsito del Estado de México</h3>
+              <p class="text-slate-300 mt-3">
+                Consulta el documento oficial para revisar las disposiciones, infracciones
+                y sanciones aplicables. Verifica que corresponda a la versión vigente.
+              </p>
+            </div>
+            <a href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf"
+              target="_blank" rel="noopener noreferrer"
+              class="inline-block text-center bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-6 py-4 rounded-2xl">
+              📄 Consultar reglamento
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEMÁFOROS -->
+    <section id="semaforos" class="py-16 px-5 bg-white dark:bg-slate-900">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Tres colores, tres indicaciones</p>
+          <h2 class="section-title mt-2">¿Qué significa cada luz?</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-6">
+          <article class="card-hover rounded-3xl bg-red-50 dark:bg-slate-800 border-2 border-red-200 p-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-red-600 mx-auto shadow-lg border-8 border-red-200"></div>
+            <h3 class="text-2xl font-black text-red-600 mt-5">Rojo</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">
+              Detente antes de la línea de alto. No avances hasta que la señal lo permita.
+            </p>
+          </article>
+
+          <article class="card-hover rounded-3xl bg-yellow-50 dark:bg-slate-800 border-2 border-yellow-200 p-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-yellow-400 mx-auto shadow-lg border-8 border-yellow-200"></div>
+            <h3 class="text-2xl font-black text-yellow-600 mt-5">Amarillo</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">
+              Advierte el cambio de luz. Reduce la velocidad y detente si puedes hacerlo con seguridad.
+            </p>
+          </article>
+
+          <article class="card-hover rounded-3xl bg-green-50 dark:bg-slate-800 border-2 border-green-200 p-6 text-center">
+            <div class="w-24 h-24 rounded-full bg-green-600 mx-auto shadow-lg border-8 border-green-200"></div>
+            <h3 class="text-2xl font-black text-green-600 mt-5">Verde</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">
+              Puedes avanzar cuando sea seguro y no exista otro impedimento.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-8 bg-amber-100 dark:bg-slate-800 p-5 rounded-2xl">
+          <p class="font-bold">
+            Importante: una luz verde no significa que debas avanzar sin observar.
+            Primero comprueba que el cruce esté libre y sea seguro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTAS -->
+    <section id="multas" class="py-16 px-5">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Conduce con responsabilidad</p>
+          <h2 class="section-title mt-2">Infracciones y multas</h2>
+          <p class="max-w-3xl mx-auto mt-4 text-slate-600 dark:text-slate-300">
+            Incumplir las normas puede ocasionar sanciones y poner en peligro a otras personas.
+            Revisa el reglamento vigente para conocer el monto exacto de cada infracción.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-red-500 p-6">
+            <div class="text-4xl mb-3">🚦</div>
+            <h3 class="text-xl font-black">No respetar el semáforo</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Avanzar cuando la señal indica detenerse.</p>
+            <p class="mt-4 font-bold text-red-600 dark:text-red-400">Sanción según el reglamento vigente.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-orange-500 p-6">
+            <div class="text-4xl mb-3">📱</div>
+            <h3 class="text-xl font-black">Usar el celular al conducir</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Manipular el teléfono distrae la atención y aumenta el riesgo de accidentes.</p>
+            <p class="mt-4 font-bold text-orange-600 dark:text-orange-400">Puede generar una infracción.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-blue-500 p-6">
+            <div class="text-4xl mb-3">🪢</div>
+            <h3 class="text-xl font-black">No usar cinturón</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">El cinturón reduce el riesgo de lesiones para los ocupantes.</p>
+            <p class="mt-4 font-bold text-blue-600 dark:text-blue-400">Sanción conforme a la normativa aplicable.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-purple-500 p-6">
+            <div class="text-4xl mb-3">🍺</div>
+            <h3 class="text-xl font-black">Conducir bajo los efectos del alcohol</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Afecta los reflejos, la atención y la capacidad de tomar decisiones.</p>
+            <p class="mt-4 font-bold text-purple-600 dark:text-purple-400">Puede implicar sanciones adicionales.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-yellow-500 p-6">
+            <div class="text-4xl mb-3">🏎️</div>
+            <h3 class="text-xl font-black">Exceder el límite de velocidad</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Circular a una velocidad superior a la permitida para la vía.</p>
+            <p class="mt-4 font-bold text-yellow-600 dark:text-yellow-400">La sanción depende de la infracción.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-green-500 p-6">
+            <div class="text-4xl mb-3">🪪</div>
+            <h3 class="text-xl font-black">No portar documentos requeridos</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">No cumplir con los requisitos documentales aplicables al conductor o al vehículo.</p>
+            <p class="mt-4 font-bold text-green-600 dark:text-green-400">Revisa los documentos exigidos.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-pink-500 p-6">
+            <div class="text-4xl mb-3">🅿️</div>
+            <h3 class="text-xl font-black">Estacionarse en lugar prohibido</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Puede obstruir accesos, rampas, cruces peatonales o la circulación.</p>
+            <p class="mt-4 font-bold text-pink-600 dark:text-pink-400">Puede haber multa y otras medidas.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-cyan-500 p-6">
+            <div class="text-4xl mb-3">🏍️</div>
+            <h3 class="text-xl font-black">No usar casco en motocicleta</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">El casco adecuado protege la cabeza del conductor y del acompañante.</p>
+            <p class="mt-4 font-bold text-cyan-600 dark:text-cyan-400">Cumple con las reglas aplicables.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-indigo-500 p-6">
+            <div class="text-4xl mb-3">↔️</div>
+            <h3 class="text-xl font-black">Circular en sentido contrario</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Ignorar el sentido de circulación puede provocar choques frontales.</p>
+            <p class="mt-4 font-bold text-indigo-600 dark:text-indigo-400">Sanción conforme al reglamento.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-teal-500 p-6">
+            <div class="text-4xl mb-3">🚸</div>
+            <h3 class="text-xl font-black">No respetar el paso peatonal</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">No ceder el paso cuando corresponde puede poner en riesgo a quienes caminan.</p>
+            <p class="mt-4 font-bold text-teal-600 dark:text-teal-400">Respeta los cruces señalizados.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-rose-500 p-6">
+            <div class="text-4xl mb-3">🚧</div>
+            <h3 class="text-xl font-black">Ignorar señales restrictivas</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">No respetar señales de alto, prohibición de vuelta u otras restricciones.</p>
+            <p class="mt-4 font-bold text-rose-600 dark:text-rose-400">La sanción depende del caso.</p>
+          </article>
+
+          <article class="card-hover bg-white dark:bg-slate-800 rounded-3xl shadow border-t-8 border-lime-500 p-6">
+            <div class="text-4xl mb-3">🚗</div>
+            <h3 class="text-xl font-black">Obstruir accesos o rampas</h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">Bloquear entradas o espacios destinados al tránsito peatonal dificulta el paso.</p>
+            <p class="mt-4 font-bold text-lime-600 dark:text-lime-400">Revisa las restricciones del lugar.</p>
+          </article>
+        </div>
+
+        <div class="mt-8 bg-yellow-100 dark:bg-slate-800 border-l-8 border-yellow-500 rounded-2xl p-5">
+          <h3 class="font-black text-lg">⚠️ Importante sobre los montos</h3>
+          <p class="mt-2 text-slate-700 dark:text-slate-300">
+            Las cantidades pueden cambiar según la infracción, el tipo de vía y la normativa vigente.
+            Consulta el reglamento oficial antes de indicar un monto en pesos o UMAs.
+          </p>
+          <a href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-block mt-4 text-amber-700 dark:text-amber-400 font-black underline">
+            Consultar las disposiciones oficiales
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- GALERÍA -->
+    <section id="galeria" class="py-16 px-5 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Nuestro entorno</p>
+          <h2 class="section-title mt-2">Galería vial</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300">
+            Imágenes relacionadas con la educación vial y nuestro entorno escolar.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <figure class="card-hover rounded-3xl overflow-hidden shadow-lg bg-amber-50 dark:bg-slate-800">
+            <img src="imagen1.jpeg" alt="Mascota jaguar de CECYTEM consultando datos viales"
+              class="w-full h-64 object-cover object-top"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="h-64 bg-amber-200 dark:bg-slate-700 items-center justify-center text-6xl hidden">🚦</div>
+            <figcaption class="p-5 font-bold">Aprendizaje digital vial</figcaption>
+          </figure>
+
+          <figure class="card-hover rounded-3xl overflow-hidden shadow-lg bg-amber-50 dark:bg-slate-800">
+            <img src="imagen3.jpeg" alt="Mascota jaguar de CECYTEM promoviendo el respeto vial"
+              class="w-full h-64 object-cover object-top"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="h-64 bg-blue-200 dark:bg-slate-700 items-center justify-center text-6xl hidden">🚸</div>
+            <figcaption class="p-5 font-bold">Seguridad de los peatones</figcaption>
+          </figure>
+
+          <figure class="card-hover rounded-3xl overflow-hidden shadow-lg bg-amber-50 dark:bg-slate-800">
+            <img src="imagen2.jpeg" alt="Mascota de CECYTEM Plantel Villa Victoria con gorro navideño"
+              class="w-full h-64 object-cover object-top"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="h-64 bg-green-200 dark:bg-slate-700 items-center justify-center text-6xl hidden">🛣️</div>
+            <figcaption class="p-5 font-bold">CECYTEM Plantel Villa Victoria</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO CON 5 INTEGRANTES PAREJOS Y CENTRADOS -->
+    <section id="equipo" class="py-16 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Proyecto escolar</p>
+          <h2 class="section-title mt-2">Nuestro equipo</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300">
+            Conoce a los 5 creadores e integrantes de este proyecto de educación vial en CECYTEM Villa Victoria.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-lg border border-amber-100 dark:border-slate-700">
+          <div class="flex flex-wrap justify-center items-center gap-6">
+
+            <!-- Integrante 1 -->
+            <div class="flex flex-col items-center text-center p-3 w-40 rounded-2xl hover:bg-amber-50 dark:hover:bg-slate-700/50 transition">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 shadow-md mb-3">
+                <img src="imagen4.jpeg" alt="Integrante 1" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="w-full h-full bg-amber-200 dark:bg-slate-700 items-center justify-center text-3xl hidden">👨‍💻</div>
+              </div>
+              <h3 class="font-black text-slate-900 dark:text-white text-base">Angel Domínguez</h3>
+              <p class="text-amber-600 dark:text-amber-400 font-bold text-xs mt-1">Líder / Dev</p>
+            </div>
+
+            <!-- Integrante 2 -->
+            <div class="flex flex-col items-center text-center p-3 w-40 rounded-2xl hover:bg-amber-50 dark:hover:bg-slate-700/50 transition">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 shadow-md mb-3">
+                <img src="imagen5.jpeg" alt="Integrante 2" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="w-full h-full bg-blue-200 dark:bg-slate-700 items-center justify-center text-3xl hidden">👩‍💻</div>
+              </div>
+              <h3 class="font-black text-slate-900 dark:text-white text-base">Integrante 2</h3>
+              <p class="text-amber-600 dark:text-amber-400 font-bold text-xs mt-1">Diseño / UI</p>
+            </div>
+
+            <!-- Integrante 3 -->
+            <div class="flex flex-col items-center text-center p-3 w-40 rounded-2xl hover:bg-amber-50 dark:hover:bg-slate-700/50 transition">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 shadow-md mb-3">
+                <img src="imagen6.jpeg" alt="Integrante 3" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="w-full h-full bg-green-200 dark:bg-slate-700 items-center justify-center text-3xl hidden">👨‍🎓</div>
+              </div>
+              <h3 class="font-black text-slate-900 dark:text-white text-base">Integrante 3</h3>
+              <p class="text-amber-600 dark:text-amber-400 font-bold text-xs mt-1">Investigación</p>
+            </div>
+
+            <!-- Integrante 4 -->
+            <div class="flex flex-col items-center text-center p-3 w-40 rounded-2xl hover:bg-amber-50 dark:hover:bg-slate-700/50 transition">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 shadow-md mb-3">
+                <img src="imagen7.jpeg" alt="Integrante 4" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="w-full h-full bg-purple-200 dark:bg-slate-700 items-center justify-center text-3xl hidden">🧑‍💻</div>
+              </div>
+              <h3 class="font-black text-slate-900 dark:text-white text-base">Integrante 4</h3>
+              <p class="text-amber-600 dark:text-amber-400 font-bold text-xs mt-1">Documentación</p>
+            </div>
+
+            <!-- Integrante 5 -->
+            <div class="flex flex-col items-center text-center p-3 w-40 rounded-2xl hover:bg-amber-50 dark:hover:bg-slate-700/50 transition">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 shadow-md mb-3">
+                <img src="imagen5.jpeg" alt="Integrante 5" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="w-full h-full bg-rose-200 dark:bg-slate-700 items-center justify-center text-3xl hidden">👩‍🎓</div>
+              </div>
+              <h3 class="font-black text-slate-900 dark:text-white text-base">Integrante 5</h3>
+              <p class="text-amber-600 dark:text-amber-400 font-bold text-xs mt-1">Pruebas / QA</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUESTIONARIO / QUIZ -->
+    <section id="cuestionario" class="py-16 px-5 bg-white dark:bg-slate-900">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Comprueba tus conocimientos</p>
+          <h2 class="section-title mt-2">Cuestionario de educación vial</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300">
+            Responde las preguntas y descubre qué tanto sabes sobre las normas de tránsito.
+          </p>
+        </div>
+
+        <div class="bg-amber-50 dark:bg-slate-800 rounded-3xl p-6 md:p-9 shadow-lg border border-amber-200 dark:border-slate-700">
+          <form id="formCuestionario" class="space-y-6">
+
+            <!-- Pregunta 1 -->
+            <div class="border-b border-amber-200 dark:border-slate-700 pb-5">
+              <p class="font-black text-lg">1. ¿Qué debes hacer ante una señal de ALTO?</p>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="a" required>
+                <span>Acelerar para pasar rápido antes de que crucen otros.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="b">
+                <span>Detenerte por completo y comprobar que sea seguro continuar.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="c">
+                <span>Tocar el claxon y avanzar con precaución sin frenar.</span>
+              </label>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="border-b border-amber-200 dark:border-slate-700 pb-5">
+              <p class="font-black text-lg">2. ¿Dónde debe caminar obligatoriamente un peatón?</p>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="a" required>
+                <span>Por la banqueta o acera cuando esté disponible.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="b">
+                <span>Por el carril central de los automóviles.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="c">
+                <span>Entre los vehículos detenidos en el tráfico.</span>
+              </label>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="border-b border-amber-200 dark:border-slate-700 pb-5">
+              <p class="font-black text-lg">3. ¿Qué indica una señal de tránsito preventiva (amarilla)?</p>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="a" required>
+                <span>Un lugar para comprar alimentos o bebidas.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="b">
+                <span>Una prohibición absoluta de estacionamiento.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="c">
+                <span>La advertencia de un posible peligro o condición en el camino.</span>
+              </label>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="border-b border-amber-200 dark:border-slate-700 pb-5">
+              <p class="font-black text-lg">4. ¿Qué instrucción precisa nos da la luz roja de un semáforo?</p>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="a" required>
+                <span>Detenerse totalmente antes de la línea de cruce.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="b">
+                <span>Acelerar para cruzar antes del cambio de luz.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="c">
+                <span>Continuar avanzando con precaución extrema.</span>
+              </label>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="pb-3">
+              <p class="font-black text-lg">5. ¿Cuál es el propósito central de la educación vial?</p>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="a" required>
+                <span>Prevenir accidentes viales, salvar vidas y fomentar el respeto.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="b">
+                <span>Incentivar competencias de velocidad en las calles.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="c">
+                <span>Eliminar la necesidad de usar semáforos urbanos.</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+              <button type="submit"
+                class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-6 py-3 rounded-2xl shadow">
+                Calificar cuestionario
+              </button>
+              <button type="reset"
+                class="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-bold px-6 py-3 rounded-2xl">
+                Reiniciar
+              </button>
+            </div>
+          </form>
+
+          <div id="resultadoQuiz" class="mt-6 hidden p-5 rounded-2xl font-bold text-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOPA DE LETRAS INTERACTIVA -->
+    <section id="sopa-letras" class="py-16 px-5">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Minijuego educativo</p>
+        <h2 class="section-title mt-2">Sopa de letras vial</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          Encuentra las palabras clave ocultas. Haz clic en la <strong>primera letra</strong> y luego en la <strong>última letra</strong> de la palabra.
+        </p>
+
+        <div class="mt-8 bg-white dark:bg-slate-800 p-6 md:p-8 rounded-3xl shadow-xl border border-amber-100 dark:border-slate-700">
+          <div id="listaPalabras" class="flex flex-wrap justify-center gap-3 mb-6 font-bold text-sm">
+            <span class="palabra-item px-3 py-1.5 bg-amber-100 dark:bg-slate-700 rounded-xl border border-amber-300 dark:border-slate-600" data-palabra="ALTO">ALTO</span>
+            <span class="palabra-item px-3 py-1.5 bg-amber-100 dark:bg-slate-700 rounded-xl border border-amber-300 dark:border-slate-600" data-palabra="CASCO">CASCO</span>
+            <span class="palabra-item px-3 py-1.5 bg-amber-100 dark:bg-slate-700 rounded-xl border border-amber-300 dark:border-slate-600" data-palabra="LUZ">LUZ</span>
+            <span class="palabra-item px-3 py-1.5 bg-amber-100 dark:bg-slate-700 rounded-xl border border-amber-300 dark:border-slate-600" data-palabra="VIAL">VIAL</span>
+            <span class="palabra-item px-3 py-1.5 bg-amber-100 dark:bg-slate-700 rounded-xl border border-amber-300 dark:border-slate-600" data-palabra="CRUCE">CRUCE</span>
+            <span class="palabra-item px-3 py-1.5 bg-amber-100 dark:bg-slate-700 rounded-xl border border-amber-300 dark:border-slate-600" data-palabra="SEMAFORO">SEMAFORO</span>
+          </div>
+
+          <!-- Cuadrícula de 10x10 -->
+          <div id="wordGrid" class="grid grid-cols-10 gap-1.5 max-w-md mx-auto mb-6"></div>
+
+          <p id="estadoSopa" class="text-sm font-bold text-slate-600 dark:text-slate-300 mb-4 min-h-[20px]">
+            Selecciona la primera letra de una palabra.
+          </p>
+
+          <button type="button" onclick="reiniciarSopaDeLetras()"
+            class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-6 py-3 rounded-2xl shadow">
+            Generar nueva sopa
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATBOT DE ASISTENCIA VIAL -->
+    <section id="chatbot" class="py-16 px-5 bg-white dark:bg-slate-900">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-amber-600 font-black uppercase tracking-widest text-sm">Asistente Inteligente</p>
+          <h2 class="section-title mt-2">Chatbot CECYTOVial</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300">
+            Pregúntame lo que sea como si hablaras con un amigo o un oficial de tránsito.
+          </p>
+        </div>
+
+        <div class="bg-amber-50 dark:bg-slate-800 rounded-3xl shadow-xl border border-amber-200 dark:border-slate-700 overflow-hidden">
+          <div id="chatMensajes" class="h-80 overflow-y-auto p-5 flex flex-col">
+            <div class="chat-message chat-bot">
+              ¡Hola! Soy tu asistente de CECYTOVial. Hazme cualquier pregunta real sobre manejar, multas, choques, semáforos o reglas de la calle. ¿Qué quieres saber?
+            </div>
+          </div>
+
+          <form id="chatForm" onsubmit="enviarMensajeChat(event)" class="p-4 bg-white dark:bg-slate-900 border-t border-amber-200 dark:border-slate-700 flex gap-3">
+            <input type="text" id="chatInput" placeholder="Ej. ¿Qué pasa si me paso un alto? o ¿Cuánto cobran de multa?" autocomplete="off" required
+              class="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <button type="submit"
+              class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-6 py-3 rounded-2xl shadow">
+              Enviar
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-slate-900 text-white py-12 px-5 border-t-4 border-amber-400">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 items-center text-center md:text-left">
+      <div>
+        <h3 class="text-2xl font-black">CECYTO<span class="text-amber-400">Vial</span></h3>
+        <p class="text-sm text-slate-400 mt-2">CECYTEM Villa Victoria · Plantel Educativo</p>
+      </div>
+      <div class="text-sm text-slate-400">
+        <p>Proyecto dedicado a promover la cultura y seguridad vial en la comunidad estudiantil y general.</p>
+      </div>
+      <div class="flex justify-center md:justify-end gap-4 text-2xl">
+        <span>🚦</span>
+        <span>🏫</span>
+        <span>🚗</span>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto text-center text-xs text-slate-500 mt-8 pt-6 border-t border-slate-800">
+      © 2026 CECYTOVial. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- SCRIPTS DE INTERACTIVIDAD -->
+  <script>
+    // 1. Modo Oscuro
+    function alternarModoOscuro() {
+      document.documentElement.classList.toggle('dark');
+      const esOscuro = document.documentElement.classList.contains('dark');
+      localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+      document.getElementById('darkModeBtn').textContent = esOscuro ? '☀️' : '🌙';
+    }
+
+    if (localStorage.getItem('tema') === 'oscuro') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('darkModeBtn').textContent = '☀️';
+    }
+
+    // 2. Calificación del Cuestionario (Quiz)
+    const respuestasCorrectas = { q1: 'b', q2: 'a', q3: 'c', q4: 'a', q5: 'a' };
+    document.getElementById('formCuestionario').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let puntaje = 0;
+      const total = Object.keys(respuestasCorrectas).length;
+
+      for (let preg in respuestasCorrectas) {
+        const seleccionada = document.querySelector(`input[name="${preg}"]:checked`);
+        if (seleccionada && seleccionada.value === respuestasCorrectas[preg]) {
+          puntaje++;
+        }
+      }
+
+      const contenedorResultado = document.getElementById('resultadoQuiz');
+      contenedorResultado.classList.remove('hidden');
+
+      if (puntaje === total) {
+        contenedorResultado.className = "mt-6 p-5 rounded-2xl font-bold text-center bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300";
+        contenedorResultado.textContent = `¡Excelente! Obtuviste ${puntaje} de ${total}. ¡Conoces muy bien las reglas viales!`;
+      } else if (puntaje >= 3) {
+        contenedorResultado.className = "mt-6 p-5 rounded-2xl font-bold text-center bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300";
+        contenedorResultado.textContent = `¡Buen trabajo! Obtuviste ${puntaje} de ${total}. Repasa un poco más el reglamento.`;
+      } else {
+        contenedorResultado.className = "mt-6 p-5 rounded-2xl font-bold text-center bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300";
+        contenedorResultado.textContent = `Obtuviste ${puntaje} de ${total}. Te invitamos a leer de nuevo las secciones de señales y reglamento.`;
+      }
+    });
+
+    document.getElementById('formCuestionario').addEventListener('reset', function() {
+      const contenedorResultado = document.getElementById('resultadoQuiz');
+      contenedorResultado.classList.add('hidden');
+      contenedorResultado.textContent = '';
+    });
+
+    // 3. LÓGICA DE LA SOPA DE LETRAS (FUNCIONAL Y ROBUSTA)
+    const palabrasSopa = ["ALTO", "CASCO", "LUZ", "VIAL", "CRUCE", "SEMAFORO"];
+    let matrizSopa = Array.from({ length: 10 }, () => Array(10).fill(""));
+    let seleccionInicio = null;
+    let palabrasEncontradas = new Set();
+    let celdasOcupadasSet = new Set();
+
+    function colocarPalabra(palabra) {
+      const direcciones = [
+        [0, 1],   // Horizontal derecha
+        [1, 0],   // Vertical abajo
+        [1, 1],   // Diagonal abajo-derecha
+        [0, -1],  // Horizontal izquierda
+        [-1, 0]   // Vertical arriba
+      ];
+
+      for (let intento = 0; intento < 200; intento++) {
+        const dir = direcciones[Math.floor(Math.random() * direcciones.length)];
+        const filaInicio = Math.floor(Math.random() * 10);
+        const colInicio = Math.floor(Math.random() * 10);
+
+        const filaFin = filaInicio + dir[0] * (palabra.length - 1);
+        const colFin = colInicio + dir[1] * (palabra.length - 1);
+
+        if (filaFin >= 0 && filaFin < 10 && colFin >= 0 && colFin < 10) {
+          let sePuede = true;
+          for (let i = 0; i < palabra.length; i++) {
+            const f = filaInicio + dir[0] * i;
+            const c = colInicio + dir[1] * i;
+            if (matrizSopa[f][c] !== "" && matrizSopa[f][c] !== palabra[i]) {
+              sePuede = false;
+              break;
+            }
+          }
+
+          if (sePuede) {
+            for (let i = 0; i < palabra.length; i++) {
+              const f = filaInicio + dir[0] * i;
+              const c = colInicio + dir[1] * i;
+              matrizSopa[f][c] = palabra[i];
+            }
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function inicializarSopa() {
+      const grid = document.getElementById("wordGrid");
+      grid.innerHTML = "";
+      matrizSopa = Array.from({ length: 10 }, () => Array(10).fill(""));
+      palabrasEncontradas.clear();
+      celdasOcupadasSet.clear();
+      seleccionInicio = null;
+
+      document.querySelectorAll(".palabra-item").forEach(el => el.classList.remove("word-found"));
+      document.getElementById("estadoSopa").textContent = "Encuentra las 6 palabras. Haz clic en la primera y última letra.";
+
+      const ordenadas = [...palabrasSopa].sort((a, b) => b.length - a.length);
+      ordenadas.forEach(p => colocarPalabra(p));
+
+      const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          if (matrizSopa[r][c] === "") {
+            matrizSopa[r][c] = alfabeto[Math.floor(Math.random() * alfabeto.length)];
+          }
+        }
+      }
+
+      dibujarCuadricula();
+    }
+
+    function dibujarCuadricula() {
+      const grid = document.getElementById("wordGrid");
+      grid.innerHTML = "";
+
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-cell";
+          btn.textContent = matrizSopa[r][c];
+          btn.dataset.r = r;
+          btn.dataset.c = c;
+
+          if (celdasOcupadasSet.has(`${r},${c}`)) {
+            btn.classList.add("found");
+          }
+
+          btn.addEventListener("click", () => clicEnCelda(r, c, btn));
+          grid.appendChild(btn);
+        }
+      }
+    }
+
+    function clicEnCelda(r, c, btn) {
+      if (!seleccionInicio) {
+        seleccionInicio = { r, c };
+        btn.classList.add("selected");
+        document.getElementById("estadoSopa").textContent = "Ahora selecciona la última letra de la palabra.";
+      } else {
+        const inicio = seleccionInicio;
+        const fin = { r, c };
+        seleccionInicio = null;
+
+        const dr = fin.r - inicio.r;
+        const dc = fin.c - inicio.c;
+
+        let pasoR = 0;
+        let pasoC = 0;
+
+        if (dr === 0 && dc !== 0) pasoC = dc > 0 ? 1 : -1;
+        else if (dc === 0 && dr !== 0) pasoR = dr > 0 ? 1 : -1;
+        else if (Math.abs(dr) === Math.abs(dc) && dr !== 0) {
+          pasoR = dr > 0 ? 1 : -1;
+          pasoC = dc > 0 ? 1 : -1;
+        } else {
+          dibujarCuadricula();
+          document.getElementById("estadoSopa").textContent = "La selección debe ser en línea recta (horizontal, vertical o diagonal).";
+          return;
+        }
+
+        let palabraConstruida = "";
+        let camino = [];
+        let curR = inicio.r;
+        let curC = inicio.c;
+
+        while (true) {
+          palabraConstruida += matrizSopa[curR][curC];
+          camino.push(`${curR},${curC}`);
+          if (curR === fin.r && curC === fin.c) break;
+          curR += pasoR;
+          curC += pasoC;
+        }
+
+        const invertida = palabraConstruida.split("").reverse().join("");
+        let hallada = palabrasSopa.find(p => p === palabraConstruida || p === invertida);
+
+        if (hallada && !palabrasEncontradas.has(hallada)) {
+          palabrasEncontradas.add(hallada);
+          camino.forEach(pos => celdasOcupadasSet.add(pos));
+
+          const elItem = document.querySelector(`.palabra-item[data-palabra="${hallada}"]`);
+          if (elItem) elItem.classList.add("word-found");
+
+          dibujarCuadricula();
+
+          if (palabrasEncontradas.size === palabrasSopa.length) {
+            document.getElementById("estadoSopa").textContent = "¡Felicidades! Encontraste todas las palabras.";
+          } else {
+            document.getElementById("estadoSopa").textContent = `¡Genial! Encontraste "${hallada}". Llevas ${palabrasEncontradas.size} de ${palabrasSopa.length}.`;
+          }
+        } else if (hallada) {
+          dibujarCuadricula();
+          document.getElementById("estadoSopa").textContent = "Esa palabra ya la habías encontrado.";
+        } else {
+          dibujarCuadricula();
+          document.getElementById("estadoSopa").textContent = "No hay ninguna palabra en esa selección. ¡Intenta otra vez!";
+        }
+      }
+    }
+
+    function reiniciarSopaDeLetras() {
+      inicializarSopa();
+    }
+
+    inicializarSopa();
+
+    // 4. CHATBOT CON PREGUNTAS REALES Y COTIDIANAS (HUMANAS)
+    const respuestasHumanasChat = [
+      { keys: ["paso un alto", "me pase el alto", "multa por alto"], resp: "Pasarse un alto es peligroso y causa accidentes graves. Además, en el Edomex genera una multa económica." },
+      { keys: ["cuanto cobran de multa", "cuanto cuesta la multa", "monto de las multas"], resp: "El precio depende de la infracción y se calcula en UMAs (Unidades de Medida). Consulta el Reglamento de Tránsito del Estado de México para ver los montos actualizados." },
+      { keys: ["permiso de conducir", "edad para manejar", "16 anos"], resp: "En el Estado de México puedes sacar un permiso provisional a partir de los 16 años cumplidos, siempre con autorización de tus padres o tutores." },
+      { keys: ["borracho", "tomar y manejar", "alcohol", "alcoholimetro"], resp: "Manejar en estado de ebriedad es un delito administrativo grave. Te retienen el carro y puedes ir al torito o al centro de detención." },
+      { keys: ["quitan el carro", "llevar el carro al corralon", "corralon"], resp: "Te pueden llevar el auto al corralón por manejar ebrio, no llevar placas, no tener licencia o estacionarte en lugares prohibidos obstaculizando el paso." },
+      { keys: ["prioridad en rotonda", "quien pasa en la glorieta", "glorieta"], resp: "Tienen preferencia los vehículos que ya están circulando DENTRO de la glorieta. Los que van a entrar deben ceder el paso." },
+      { keys: ["celular manejando", "usar el telefono", "textear"], resp: "Usar el celular mientras manejas distrae la vista y la mente. Es una de las causas principales de choques en jóvenes y amerita multa." },
+      { keys: ["sin casco", "multa por no llevar casco", "casco moto"], resp: "Es obligatorio que tanto el conductor como el acompañante usen casco certificado en moto. Sin él, la policía te sancionará." },
+      { keys: ["puedo dar vuelta a la derecha", "vuelta a la derecha continua"], resp: "La vuelta a la derecha continua solo se permite si hay un señalamiento que lo autorice de forma explícita y cediendo siempre el paso al peatón." },
+      { keys: ["choque", "que hago si me chocan", "tuve un choque"], resp: "Mantén la calma, no muevas el coche salvo que entorpezca gravemente el paso, asegúrate de que todos estén bien y llama al 911 o a tu aseguradora." },
+      { keys: ["que es el 911", "numero de emergencias", "llamar a emergencias"], resp: "El 911 es el número gratuito nacional para atender emergencias médicas, choques, incendios o apoyo policial." },
+      { keys: ["luces en la noche", "prendo las luces"], resp: "Debes encender las luces desde que empieza a oscurecer, cuando llueva, haya niebla o al entrar en túneles para ver y ser visto." },
+      { keys: ["donde cruzar la calle", "cruzar la calle"], resp: "Cruza siempre por las esquinas, en los semáforos peatonales o por las rayas amarillas/blancas (paso zebra). ¡Nunca te cruces a mitad de calle!" },
+      { keys: ["muro de contencion", "banqueta", "acera"], resp: "Los peatones deben caminar siempre por la banqueta. Si no hay, camina pegado a la pared de frente al sentido del tráfico." },
+      { keys: ["luces intermitentes", "intermitentes"], resp: "Las luces intermitentes se usan para avisar de una falla mecánica, que te vas a detener de emergencia o que hay un peligro adelante en la carretera." },
+      { keys: ["estacionar en rampa", "rampa de discapacitados"], resp: "Está estrictamente prohibido tapar rampas para personas con discapacidad o entradas de casas. Incurres en multa e inmovilización." },
+      { keys: ["cinturon en el asiento de atras", "cinturon atras"], resp: "Sí, todos los pasajeros del carro (adelante y atrás) están obligados por ley a usar el cinturón de seguridad." },
+      { keys: ["velocidad en zona escolar", "zona de escuela velocidad"], resp: "En zonas escolares la velocidad máxima permitida suele ser de 20 km/h a 30 km/h por la seguridad de los niños." },
+      { keys: ["mordida", "policia me pide dinero", "corrupcion"], resp: "No des dinero. Si un oficial te detiene, debe identificarse, explicarte la falta y entregarte la boleta de infracción oficial." },
+      { keys: ["agente de transito", "oficial de transito"], resp: "En el Estado de México, únicamente las agentes de tránsito femeninas autorizadas (con uniforme negro y vivos naranjas) pueden aplicarte multas." },
+      { keys: ["verificacion", "verificar carro"], resp: "Es el trámite donde revisan las emisiones contaminantes de tu coche. Si no verificas, no puedes circular ciertos días y te multan." },
+      { keys: ["licencia vencida", "manejar sin licencia"], resp: "Manejar con la licencia vencida o sin ella es motivo de infracción. Llévala siempre en la cartera o digital." },
+      { keys: ["que pasa si llueve mucho", "manejar con lluvia"], resp: "Reduce la velocidad a la mitad, prende tus luces bajas, aumenta la distancia con el coche de adelante y evita frenar bruscamente." },
+      { keys: ["que es la educacion vial"], resp: "Son las reglas y buenos hábitos que aprendemos para convivir con seguridad al caminar, andar en bici o manejar un auto." },
+      { keys: ["luz amarilla del semaforo"], resp: "La luz amarilla no significa 'acelera', significa que la luz va a cambiar a rojo y debes detenerte si es seguro hacerlo." },
+      { keys: ["cuantos pasajeros en moto", "cuantos caben en la moto"], resp: "Solo la cantidad de personas señaladas en la tarjeta de circulación de la moto (máximo 2 personas con casco)." },
+      { keys: ["los peatones tienen prioridad", "quien pasa primero"], resp: "El peatón SIEMPRE tiene la preferencia de paso en las esquinas, pasos peatonales y vueltas de vehículos." },
+      { keys: ["luces altas", "cuando usar luces altas"], resp: "Usa las luces altas únicamente en carreteras oscuras sin alumbrado público y cámbialas a bajas si viene alguien de frente para no encandilarlo." },
+      { keys: ["silla de bebe", "portabebe"], resp: "Los niños menores de 12 años o que midan menos de 1.35m deben ir obligatoriamente en el asiento trasero en una silla especial." },
+      { keys: ["audifonos manejando", "puedo llevar audifonos"], resp: "No es recomendable ni seguro. Manejar con audífonos evita que escuches sirenas, claxons o ruidos de peligro." },
+      { keys: ["bicicleta en la banqueta", "bici por la banqueta"], resp: "Las bicicletas deben circular por las ciclovías o el carril derecho de la calle. La banqueta es exclusiva de los peatones." },
+      { keys: ["direccionales", "para que son las direccionales"], resp: "Son las luces que avisan a los demás conductores que vas a dar una vuelta o a cambiarte de carril." },
+      { keys: ["rebasar por la derecha", "se puede rebasar por la derecha"], resp: "No, como regla general se debe rebasar por el carril izquierdo, que es el carril de rebase." },
+      { keys: ["puntos ciegos", "espejos retrovisores"], resp: "Son las zonas alrededor de tu auto que no alcanzas a ver por los espejos. Revisa volteando la cabeza antes de cambiar de carril." },
+      { keys: ["tanque de gasolina vacio", "quedarse sin gasolina"], resp: "Quedarte sin gasolina a mitad de una avenida rápida es peligroso e irresponsable; puede provocar choques por alcance." },
+      { keys: ["ambulancia atras", "viene una ambulancia"], resp: "Debes orillarte inmediatamente hacia la derecha o izquierda para abrirle paso libre a la ambulancia o patrulla." },
+      { keys: ["que es la uma", "que significa uma"], resp: "Es la Unidad de Medida y Actualización que se usa en México para calcular el costo de las multas de tránsito." },
+      { keys: ["placas de otro estado", "placas foraneas"], resp: "Debes respetar los reglamentos y programas del estado donde estés circulando, independientemente de dónde sean las placas de tu auto." },
+      { keys: ["para que sirve el cinturon"], resp: "Evita que salgas disparado por el parabrisas en un choque y reduce en un 80% las lesiones mortales." },
+      { keys: ["choque de frente", "sentido contrario"], resp: "Meterse en sentido contrario es de las faltas más graves porque puede ocasionar choques de frente fatales." },
+      { keys: ["hola", "buenos dias", "buenas tardes"], resp: "¡Hola! ¿Qué duda tienes sobre cómo manejar, las multas o las reglas de la calle?" },
+      { keys: ["gracias", "muchas gracias"], resp: "¡De nada! Maneja con cuidado y respeta siempre al peatón." }
+    ];
+
+    function enviarMensajeChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const textoUsuario = input.value.trim();
+      if (!textoUsuario) return;
+
+      const contenedorMensajes = document.getElementById("chatMensajes");
+
+      const divUsuario = document.createElement("div");
+      divUsuario.className = "chat-message chat-user";
+      divUsuario.textContent = textoUsuario;
+      contenedorMensajes.appendChild(divUsuario);
+
+      input.value = "";
+      contenedorMensajes.scrollTop = contenedorMensajes.scrollHeight;
+
+      setTimeout(() => {
+        let respuestaBot = "No encontré esa duda exacta en mi manual. Intenta preguntarme sobre multas, choques, semáforos, el celular, la licencia o el alcoholímetro.";
+        const textoNorm = textoUsuario.toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[¿?¡!.,;:]/g, "");
+
+        for (let item of respuestasHumanasChat) {
+          if (item.keys.some(k => textoNorm.includes(k))) {
+            respuestaBot = item.resp;
+            break;
+          }
+        }
+
+        const divBot = document.createElement("div");
+        divBot.className = "chat-message chat-bot";
+        divBot.textContent = respuestaBot;
+        contenedorMensajes.appendChild(divBot);
+        contenedorMensajes.scrollTop = contenedorMensajes.scrollHeight;
+      }, 350);
+    }
+
+    // 5. Pantalla Inicial de Ingreso (Usuario / Administrador)
+    const CLAVE_ADMIN = "admin123";
+
+    function abrirPantallaIngreso() {
+      document.getElementById("errorAdminIngreso").classList.add("hidden");
+      document.getElementById("pantallaIngreso").classList.remove("hidden");
+    }
+
+    function ingresarComoUsuario() {
+      const nombreInput = document.getElementById("nombreUsuarioInput");
+      const nombre = nombreInput && nombreInput.value.trim() ? nombreInput.value.trim() : "Usuario";
+      localStorage.setItem("cecytovial_rol", "usuario");
+      localStorage.setItem("cecytovial_usuario_nombre", nombre);
+      document.getElementById("pantallaIngreso").classList.add("hidden");
+      aplicarSesion();
+    }
+
+    function ingresarComoAdmin(e) {
+      e.preventDefault();
+      const input = document.getElementById("claveAdminIngreso");
+      const errorEl = document.getElementById("errorAdminIngreso");
+
+      if (input.value === CLAVE_ADMIN) {
+        localStorage.setItem("cecytovial_rol", "admin");
+        input.value = "";
+        errorEl.classList.add("hidden");
+        document.getElementById("pantallaIngreso").classList.add("hidden");
+        aplicarSesion();
+      } else {
+        errorEl.textContent = "Clave incorrecta. Intenta de nuevo.";
+        errorEl.classList.remove("hidden");
+      }
+    }
+
+    function guardarAvisoAdmin() {
+      const texto = document.getElementById("avisoAdminInput").value.trim();
+      if (!texto) return;
+      localStorage.setItem("cecytovial_aviso", texto);
+      mostrarAvisoEnInicio(texto);
+    }
+
+    function mostrarAvisoEnInicio(texto) {
+      let banner = document.getElementById("bannerAvisoAdmin");
+      const inicioSection = document.getElementById("inicio");
+      if (!inicioSection) return;
+
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "bannerAvisoAdmin";
+        banner.className = "max-w-7xl mx-auto mb-6 px-4 py-3 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-400 text-emerald-950 dark:text-emerald-100 text-sm font-bold";
+        inicioSection.prepend(banner);
+      }
+      banner.textContent = "📢 Aviso del administrador: " + texto;
+    }
+
+    function aplicarSesion() {
+      const rol = localStorage.getItem("cecytovial_rol");
+      const nombre = localStorage.getItem("cecytovial_usuario_nombre") || "Usuario";
+      const subtitulo = document.getElementById("subtituloUsuario");
+      const panelAdmin = document.getElementById("panelAdmin");
+      const avisoGuardado = localStorage.getItem("cecytovial_aviso");
+
+      if (avisoGuardado) {
+        mostrarAvisoEnInicio(avisoGuardado);
+      }
+
+      if (rol === "admin") {
+        subtitulo.textContent = "CECYTEM Villa Victoria · Modo Administrador";
+        panelAdmin.classList.remove("hidden");
+      } else {
+        subtitulo.textContent = `CECYTEM Villa Victoria · ${nombre}`;
+        panelAdmin.classList.add("hidden");
+      }
+    }
+
+    aplicarSesion();
+  </script>
+</body>
+</html>
