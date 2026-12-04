@@ -6,6 +6,7 @@
   <title>CECYTOVial | CECYTEM Villa Victoria</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -1404,11 +1405,40 @@
       }
     }
 
-    function guardarAvisoAdmin() {
-      const texto = document.getElementById("avisoAdminInput").value.trim();
-      if (!texto) return;
-      localStorage.setItem("cecytovial_aviso", texto);
-      mostrarAvisoEnInicio(texto);
+    const SUPABASE_URL = "https://rdygbdjlnpmqhtokuvai.supabase.co";
+const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function cargarUltimoAviso() {
+  const { data, error } = await supabaseClient
+    .from("avisos_viales")
+    .select("mensaje")
+    .order("id", { ascending: false })
+    .limit(1);
+
+  if (!error && data && data.length > 0) {
+    mostrarAvisoEnInicio(data[0].mensaje);
+  }
+}
+{
+async function guardarAvisoAdmin() {
+  const input = document.getElementById("avisoAdminInput");
+  const texto = input.value.trim();
+  if (!texto) return;
+
+  const { error } = await supabaseClient
+    .from("avisos_viales")
+    .insert([{ mensaje: texto }]);
+
+  if (!error) {
+    input.value = "";
+    mostrarAvisoEnInicio(texto);
+  } else {
+    alert("Error al guardar en Supabase: " + error.message);
+  }
+}
+
+cargarUltimoAviso();
     }
 
     function mostrarAvisoEnInicio(texto) {
